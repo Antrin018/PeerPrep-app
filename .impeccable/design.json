@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-15T00:00:00Z",
+  "title": "Design System: PeerPrep",
+  "extensions": {
+    "colorMeta": {
+      "electric-blue": { "role": "primary", "displayName": "Electric Blue", "canonical": "#1FA9FF", "lightValue": "#0085F0", "tonalRamp": ["#031829", "#053a5c", "#0761a0", "#0a85d6", "#1FA9FF", "#5cc3ff", "#93d8ff", "#cdecff"] },
+      "signal-violet": { "role": "secondary", "displayName": "Signal Violet", "canonical": "#8A5BFF", "lightValue": "#8A6BFF", "tonalRamp": ["#170a33", "#281159", "#3d1f8f", "#5b34cf", "#8A5BFF", "#a984ff", "#c5aeff", "#e2d6ff"] },
+      "print-purple": { "role": "tertiary", "displayName": "Print Purple", "canonical": "#D27BFF", "lightValue": "#8B2BE0", "tonalRamp": ["#2c0d3d", "#4a1566", "#6f2196", "#9a3fd0", "#D27BFF", "#dfa0ff", "#ebc2ff", "#f6e2ff"] },
+      "sky-accent": { "role": "indicator", "displayName": "Sky Accent", "canonical": "#5AC8FF", "tonalRamp": ["#04263a", "#064a70", "#0872a8", "#1c9fe0", "#5AC8FF", "#8ddaff", "#b6e8ff", "#e0f5ff"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#F5F5F7", "lightValue": "#050507" },
+      "muted-slate": { "role": "neutral", "displayName": "Muted Slate", "canonical": "#6B6B78" },
+      "void-black": { "role": "neutral", "displayName": "Void Black", "canonical": "#000000", "lightValue": "#F5F5F7" },
+      "carbon-card": { "role": "neutral", "displayName": "Carbon Card", "canonical": "#0D0D13", "lightValue": "#FFFFFF" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#26262F", "lightValue": "#E3E3EA" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Editorial (Fraunces)", "purpose": "Screen titles and hero numbers. Trailing '.'/',' is coloured violet." },
+      "readout": { "displayName": "Readout (VT323)", "purpose": "Big CRT indicator figures — stat rows, dashboard readouts." },
+      "body": { "displayName": "Body (Archivo)", "purpose": "Row titles, descriptions, general UI text." },
+      "data": { "displayName": "Data (IBM Plex Mono)", "purpose": "Every time, price, count, and ID — the ledger face." },
+      "label": { "displayName": "Label (IBM Plex Mono)", "purpose": "Uppercase eyebrows, section titles, field labels, header strips." }
+    },
+    "shadows": [
+      { "name": "print-offset", "value": "4px 4px 0 #1FA9FF", "purpose": "Hard zero-blur colored block behind retro buttons/panels — a second ink pass." },
+      { "name": "id-card-offset", "value": "5px 5px 0 #0085F0", "purpose": "The RetroIdCard's blue block; always this, always on the dark card." },
+      { "name": "nav-block-lift", "value": "Material elevation 6", "purpose": "The one genuinely raised element — the selected nav block popping out of the dock." }
+    ],
+    "motion": [
+      { "name": "notch-travel", "value": "cubic-bezier easeInOutCubic, 300ms", "purpose": "The dock's block + notch travel together to the newly selected tab." },
+      { "name": "tab-swap", "value": "easeOut, 220ms fade + 10px rise", "purpose": "Body crossfade/slide on tab change." },
+      { "name": "bar-hide", "value": "easeIn/easeOut, 200-220ms slide+fade", "purpose": "Nav bar hides on scroll-down, returns on scroll-up." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "The single primary action per screen. Filled violet, pill-shaped, dark text.",
+      "html": "<button class=\"ds-btn-cta\">Book session</button>",
+      "css": ".ds-btn-cta { background: #8A5BFF; color: #000; min-height: 52px; padding: 0 24px; border: none; border-radius: 9999px; font-family: Archivo, sans-serif; font-weight: 700; font-size: 16px; transition: transform 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-btn-cta:hover { transform: translateY(-1px); } .ds-btn-cta:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Retro Button",
+      "kind": "button",
+      "refersTo": "button-retro",
+      "description": "Hard-edged print/terminal button — ink fill, 1.5px frame, optional colored offset shadow, mono uppercase label.",
+      "html": "<button class=\"ds-btn-retro\">WITHDRAW</button>",
+      "css": ".ds-btn-retro { background: #F5F5F7; color: #000; height: 52px; padding: 0 24px; border: 1.5px solid #F5F5F7; border-radius: 0; box-shadow: 4px 4px 0 #1FA9FF; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 13.5px; letter-spacing: 1.2px; text-transform: uppercase; transition: box-shadow 0.12s, transform 0.12s; } .ds-btn-retro:active { box-shadow: 0 0 0 #1FA9FF; transform: translate(4px, 4px); }"
+    },
+    {
+      "name": "Minimal Card",
+      "kind": "card",
+      "refersTo": "card-minimal",
+      "description": "Soft quiet container for non-artifact content. 16px radius, 0.5px hairline border.",
+      "html": "<div class=\"ds-card-minimal\">Card content</div>",
+      "css": ".ds-card-minimal { background: #0D0D13; color: #F5F5F7; border: 0.5px solid #26262F; border-radius: 16px; padding: 20px; }"
+    },
+    {
+      "name": "Retro Panel",
+      "kind": "card",
+      "refersTo": "panel-retro",
+      "description": "The machine/ledger container — sharp, 1.5px ink frame, inverted mono title strip.",
+      "html": "<div class=\"ds-panel-retro\"><div class=\"ds-panel-retro__strip\">LEDGER</div><div class=\"ds-panel-retro__body\">Panel body</div></div>",
+      "css": ".ds-panel-retro { background: #000; border: 1.5px solid #F5F5F7; border-radius: 0; } .ds-panel-retro__strip { background: #F5F5F7; color: #000; padding: 7px 12px; font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; } .ds-panel-retro__body { padding: 14px; color: #F5F5F7; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Carbon-card fill, 14px radius, hairline border; focus shifts border to electric blue at 1.5px.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search classes\" />",
+      "css": ".ds-input { background: #0D0D13; color: #F5F5F7; border: 1px solid #26262F; border-radius: 14px; padding: 14px; font-family: Archivo, sans-serif; font-size: 15px; outline: none; } .ds-input::placeholder { color: #6B6B78; } .ds-input:focus-visible { border-color: #1FA9FF; border-width: 1.5px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Carbon-card fill, hairline border, 20px radius; selected = electric blue at 18% with a blue check.",
+      "html": "<button class=\"ds-chip\">Physics</button><button class=\"ds-chip ds-chip--on\">Mathematics</button>",
+      "css": ".ds-chip { background: #0D0D13; color: #F5F5F7; border: 1px solid #26262F; border-radius: 20px; padding: 6px 12px; font-family: Archivo, sans-serif; font-size: 13px; } .ds-chip--on { background: rgba(31,169,255,0.18); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Fingerprint",
+    "overview": "PeerPrep is a mobile study app dressed as a small print shop. Every peer session is treated like a physical record — stamped with a print number, filed on a mono ledger, framed by a hard 1.5px machine border, and marked with a fingerprint that is uniquely the learner's. The print record is the archive; the fingerprint is the identity inside it. Both point at the same future: a private, on-device study buddy trained on your own record. The mood is playful, retro, and human without ever tipping into cute — borrowing from CRT terminals, dot-matrix printers, and letterpress ID cards. Dark-first true-black surfaces are primary, with a light companion built from identical roles. Color is rationed: blues carry identity and indicators, violet appears rarely as the single action, warmth lives in type and texture. It rejects generic edtech SaaS, sterile corporate tools, and anything childish.",
+    "keyCharacteristics": [
+      "Print-shop metaphor: stamp numbers, ID cards, ledger type, fingerprint marks.",
+      "Dark-first true-black surfaces; a light companion built from identical roles.",
+      "Four voices of type — editorial serif, CRT readout, mono ledger, quiet sans.",
+      "Hard-edged retro chrome (1.5px frames, offset block shadows) beside a few soft minimal cards.",
+      "Color rationed to identity (blue) + one rare action (violet); no orange, no green."
+    ],
+    "rules": [
+      { "name": "The One Action Rule", "body": "Signal Violet marks exactly one primary action per screen. If two things on a screen are violet, one of them is wrong.", "section": "colors" },
+      { "name": "The No-Green Rule", "body": "There is no green anywhere, by design — not for success, not for 'go', not for subjects.", "section": "colors" },
+      { "name": "The Rationed-Color Rule", "body": "The body background is never tinted for warmth. Color on a surface is either identity (blue) or action (violet); everything else is ink, slate, and hairline.", "section": "colors" },
+      { "name": "The Mono-Ledger Rule", "body": "Any number a user reads as a fact — a time, price in credits, count, or ID — is set in IBM Plex Mono. Numbers never sit in Archivo or Fraunces body runs.", "section": "typography" },
+      { "name": "The Coloured-Dot Rule", "body": "When a screen title ends in '.' or ',' the final mark is set in Signal Violet. It is the house signature.", "section": "typography" },
+      { "name": "The Hard-Ink Rule", "body": "Offset shadows are solid color at zero blur. A soft blurred gray drop-shadow in the retro chrome is a bug. Softness is reserved for the nav frost and nav block only.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set every time, price, count, and ID in IBM Plex Mono; prices show the number then a small 'CR' label.",
+      "Do ration Signal Violet to one primary action per screen; use Electric Blue for identity/numbers.",
+      "Do use hard, zero-blur offset shadows in solid color for retro chrome (4px 4px 0, 5px 5px 0).",
+      "Do keep the notched dock monochrome and let the block + notch travel together on tab change.",
+      "Do carry warmth through type and texture (dot-matrix, scanlines, dotted rules), not through color.",
+      "Do color the trailing '.' or ',' of a screen title in violet, and only that."
+    ],
+    "donts": [
+      "Don't build generic edtech SaaS: no blue-gradient rounded-card dashboards, stock illustrations, cartoon mascots, or feature-soup home screens.",
+      "Don't let it read as a sterile corporate tool: no gray data tables, no default framework chrome, no personality-free LMS layouts.",
+      "Don't go childish or cutesy: no playschool colors or mascots — the retro voice stays adult and crafted.",
+      "Don't use green or orange anywhere.",
+      "Don't tint the body background for warmth; the surface is true black (dark) or true off-white (light).",
+      "Don't nest cards, and don't put a soft blurred gray drop-shadow on retro chrome.",
+      "Don't use more than one primary violet action on a screen."
+    ]
+  }
+}
